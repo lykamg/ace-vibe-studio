@@ -45,12 +45,23 @@ export const serverEnv = {
   sessionSecret: () => requireEnv("SESSION_SECRET"),
   sessionMaxAgeSeconds: () =>
     Number(optionalEnv("SESSION_MAX_AGE_SECONDS", "28800")),
-  allowedOrigins: () =>
-    optionalEnv(
+  allowedOrigins: () => {
+    const configured = optionalEnv(
       "ALLOWED_ORIGINS",
       "https://www.medgrocer.com,https://medgrocer.com,http://localhost:3000",
     )
       .split(",")
       .map((origin) => origin.trim())
-      .filter((origin) => origin.length > 0),
+      .filter((origin) => origin.length > 0);
+
+    const vercelHosts = [
+      optionalEnvOrUndefined("VERCEL_URL"),
+      optionalEnvOrUndefined("VERCEL_BRANCH_URL"),
+      optionalEnvOrUndefined("VERCEL_PROJECT_PRODUCTION_URL"),
+    ]
+      .filter((host): host is string => Boolean(host))
+      .map((host) => `https://${host}`);
+
+    return Array.from(new Set([...configured, ...vercelHosts]));
+  },
 };
