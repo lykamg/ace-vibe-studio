@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: #fff8f4;
+  color: #1e1b18;
+}
+
+body {
+  font-family: var(--font-inter, "Inter"), system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  font-feature-settings: "ss01" on, "cv11" on;
+}
+
+@layer components {
+  .ace-card {
+    @apply rounded-2xl border border-ace-border bg-white shadow-card;
+  }
+  .ace-soft-card {
+    @apply rounded-2xl bg-ace-surface-low border border-ace-border;
+  }
+  .ace-section-title {
+    @apply font-display text-xl font-bold text-ace-ink tracking-tight;
+  }
+  .ace-pill {
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold;
+  }
+  .ace-button-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ace-primary px-5 py-2.5 text-sm font-semibold text-white shadow-card transition hover:bg-ace-primary-hover disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .ace-button-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ace-border bg-white px-5 py-2.5 text-sm font-semibold text-ace-primary transition hover:bg-ace-surface-low;
+  }
+  .ace-input {
+    @apply w-full rounded-xl border border-ace-border bg-white px-4 py-2.5 text-sm text-ace-ink placeholder:text-ace-subtle focus:border-ace-primary focus:outline-none focus:ring-2 focus:ring-ace-primary/20;
+  }
+}
+
+.compliance-banner {
+  background-image: linear-gradient(
+    90deg,
+    rgba(0, 102, 111, 0.06),
+    rgba(147, 73, 60, 0.05)
+  );
+}
